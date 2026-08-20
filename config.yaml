@@ -1,4 +1,4 @@
-baseURL: 'https://xfyang.github.io'
+baseURL: 'https://xiachangxue.github.io'
 languageCode: 'zh-CN'
 title: '杨小飞 · Xiaofei Yang'
 
@@ -14,7 +14,7 @@ params:
   # 真实 Google Scholar 主页（自动同步数据源）
   googleScholar: 'https://scholar.google.com/citations?user=zP4TaoYAAAAJ&hl=zh-CN'
   # GitHub 主页
-  github: 'https://github.com/xiachangxue/xfyang.github.io'
+  github: 'https://github.com/xiachangxue/xiachangxue.github.io'
   description: '人工智能、图像处理、遥感解译、医学影像'
   descriptionEn: 'AI, Image Processing, Remote Sensing, Medical Imaging'
 

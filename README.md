@@ -56,7 +56,7 @@ git push -u origin main
 
 编辑 `config.yaml`：
 
-- `baseURL`：已配置为 `https://xfyang.github.io`（部署于 GitHub 账号 xiachangxue 下的 xfyang.github.io 仓库）
+- `baseURL`：已配置为 `https://xiachangxue.github.io`（部署于 GitHub 账号 xiachangxue 的用户页仓库）
 - `params.email`：你的邮箱
 - `params.googleScholar`：已配置为真实地址 `https://scholar.google.com/citations?user=zP4TaoYAAAAJ&hl=zh-CN`
 - `params.github`：你的 GitHub 主页
