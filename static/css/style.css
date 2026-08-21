@@ -336,6 +336,27 @@ img { max-width: 100%; display: block; }
   border: 1px solid rgba(255,255,255,0.1);
   white-space: nowrap;
 }
+/* 论文折叠 */
+.pub-extra { display: none; }
+.pub-toggle {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; margin-top: 4px;
+  padding: 12px 20px; border-radius: 12px;
+  background: transparent;
+  border: 1px dashed rgba(232,201,122,0.35);
+  color: #E8C97A; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+  font-family: inherit;
+}
+.pub-toggle:hover {
+  background: rgba(232,201,122,0.08);
+  border-color: rgba(232,201,122,0.6);
+}
+.pub-toggle .toggle-arrow {
+  display: inline-block; font-size: 11px;
+  transition: transform 0.25s ease;
+}
+.pub-toggle.expanded .toggle-arrow { transform: rotate(180deg); }
 .pub-viewall {
   display: inline-block; margin-top: 16px;
   padding: 10px 20px; border-radius: 999px;

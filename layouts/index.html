@@ -192,10 +192,10 @@
         <span data-zh="已同步 Google Scholar" data-en="Synced with Google Scholar">已同步 Google Scholar</span>
       </div>
 
-      <h3 class="pub-section-title" data-zh="期刊论文" data-en="Journal Papers">期刊论文</h3>
-      <div class="pub-list">
+      <h3 class="pub-section-title" data-zh="期刊论文 · 代表作精选" data-en="Journal Papers · Featured">期刊论文 · 代表作精选</h3>
+      <div class="pub-list pub-group" id="pubJournal">
         {{ range .Site.Params.journalPapers }}
-        <div class="pub-item {{ if .highlight }}pub-highlight{{ end }}">
+        <div class="pub-item {{ if .highlight }}pub-highlight{{ else }}pub-extra{{ end }}">
           <div class="pub-main">
             <h4 class="pub-title">{{ .title }}</h4>
             <p class="pub-meta">{{ .authors }} · {{ .journal }} · {{ .year }}</p>
@@ -206,13 +206,24 @@
           </div>
         </div>
         {{ end }}
+        {{ $extraJ := sub (len .Site.Params.journalPapers) (len (where .Site.Params.journalPapers "highlight" true)) }}
+        {{ if gt $extraJ 0 }}
+        <button class="pub-toggle" onclick="togglePub('pubJournal', this)">
+          <span class="toggle-arrow">&#9662;</span>
+          <span class="toggle-text"
+                data-zh="展开更多期刊论文（{{ $extraJ }} 篇）"
+                data-en="Show {{ $extraJ }} more journal papers"
+                data-zh-open="收起期刊论文"
+                data-en-open="Show less">展开更多期刊论文（{{ $extraJ }} 篇）</span>
+        </button>
+        {{ end }}
       </div>
       <a href="{{ .Site.Params.googleScholar }}" class="pub-viewall" target="_blank" data-zh="在 Google Scholar 查看全部期刊论文 →" data-en="View all journal papers on Google Scholar →">在 Google Scholar 查看全部期刊论文 →</a>
 
-      <h3 class="pub-section-title" data-zh="会议论文" data-en="Conference Papers">会议论文</h3>
-      <div class="pub-list">
+      <h3 class="pub-section-title" data-zh="会议论文 · 代表作精选" data-en="Conference Papers · Featured">会议论文 · 代表作精选</h3>
+      <div class="pub-list pub-group" id="pubConference">
         {{ range .Site.Params.conferencePapers }}
-        <div class="pub-item {{ if .highlight }}pub-highlight{{ end }}">
+        <div class="pub-item {{ if .highlight }}pub-highlight{{ else }}pub-extra{{ end }}">
           <div class="pub-main">
             <h4 class="pub-title">{{ .title }}</h4>
             <p class="pub-meta">{{ .authors }} · {{ .conference }} · {{ .year }}</p>
@@ -222,6 +233,17 @@
             {{ if .citations }}<span class="pub-cited" data-zh="被引 {{ .citations }}" data-en="{{ .citations }} citations">被引 {{ .citations }}</span>{{ end }}
           </div>
         </div>
+        {{ end }}
+        {{ $extraC := sub (len .Site.Params.conferencePapers) (len (where .Site.Params.conferencePapers "highlight" true)) }}
+        {{ if gt $extraC 0 }}
+        <button class="pub-toggle" onclick="togglePub('pubConference', this)">
+          <span class="toggle-arrow">&#9662;</span>
+          <span class="toggle-text"
+                data-zh="展开更多会议论文（{{ $extraC }} 篇）"
+                data-en="Show {{ $extraC }} more conference papers"
+                data-zh-open="收起会议论文"
+                data-en-open="Show less">展开更多会议论文（{{ $extraC }} 篇）</span>
+        </button>
         {{ end }}
       </div>
       <a href="{{ .Site.Params.googleScholar }}" class="pub-viewall" target="_blank" data-zh="在 Google Scholar 查看全部会议论文 →" data-en="View all conference papers on Google Scholar →">在 Google Scholar 查看全部会议论文 →</a>
@@ -377,6 +399,23 @@
       if (window.scrollY > 50) header.classList.add('scrolled');
       else header.classList.remove('scrolled');
     });
+    // 论文折叠/展开
+    function togglePub(listId, btn) {
+      const items = document.querySelectorAll('#' + listId + ' .pub-extra');
+      const text = btn.querySelector('.toggle-text');
+      const expanded = btn.classList.toggle('expanded');
+      items.forEach(el => { el.style.display = expanded ? '' : 'none'; });
+      // 交换 data 属性，保证展开状态下中英切换依然生效
+      ['zh', 'en'].forEach(lang => {
+        const closed = text.getAttribute('data-' + lang);
+        const open = text.getAttribute('data-' + lang + '-open');
+        text.setAttribute('data-' + lang, open);
+        text.setAttribute('data-' + lang + '-open', closed);
+      });
+      text.textContent = text.getAttribute('data-' + currentLang);
+    }
+    // 页面加载后隐藏非代表作
+    document.querySelectorAll('.pub-extra').forEach(el => { el.style.display = 'none'; });
   </script>
   <!-- 不蒜子访问量统计 -->
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
