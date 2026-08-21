@@ -15,8 +15,8 @@ params:
   googleScholar: 'https://scholar.google.com/citations?user=zP4TaoYAAAAJ&hl=zh-CN'
   # GitHub 主页
   github: 'https://github.com/xiachangxue/xiachangxue.github.io'
-  description: '人工智能、图像处理、遥感解译、医学影像'
-  descriptionEn: 'AI, Image Processing, Remote Sensing, Medical Imaging'
+  description: '人工智能、图像处理、遥感解译、医学影像、短时降雨预测'
+  descriptionEn: 'AI, Image Processing, Remote Sensing, Medical Imaging, Precipitation Nowcasting'
 
   # 以下数据实时同步自 Google Scholar（2026-08 抓取）
   scholarStats:
@@ -41,12 +41,12 @@ params:
 
   about:
     text: >
-      我是广州大学电子与通信工程学院的副教授，主要研究方向为人工智能、高光谱遥感图像处理、医学影像分析。
+      我是广州大学电子与通信工程学院的副教授，主要研究方向为人工智能、高光谱遥感图像处理、医学影像分析、短时降雨预测。
       在 IEEE TGRS、IEEE TCSVT、Remote Sensing 等国际权威期刊发表论文 40 余篇，
       Google Scholar 总被引 2732 次，h 指数 24，i10 指数 42。主持国家自然科学基金青年项目等科研项目。
     textEn: >
       I am an Associate Professor at the School of Electronic and Communication Engineering, Guangzhou University.
-      My research interests include artificial intelligence, hyperspectral remote sensing image processing, and medical image analysis.
+      My research interests include artificial intelligence, hyperspectral remote sensing image processing, medical image analysis, and precipitation nowcasting.
       I have published over 40 papers in top-tier journals including IEEE TGRS and IEEE TCSVT,
       with 2732 Google Scholar citations, an h-index of 24, and an i10-index of 42.
 
@@ -131,6 +131,18 @@ params:
       desc: '让注意力与记忆高效协作，设计更轻、更快、更准的神经网络。'
       descEn: 'Designing lightweight and efficient neural networks with attention and memory mechanisms.'
       tags: ['Transformer', 'Quaternion']
+    - title: '短时降雨预测'
+      titleEn: 'Precipitation Nowcasting'
+      icon: 'rain'
+      desc: '读懂雷达回波的「表情包」，用 Mamba 网络预测未来几小时雨往哪儿下。'
+      descEn: 'Reading radar echoes with Mamba networks to forecast rainfall in the coming hours.'
+      tags: ['Mamba-UNet', 'IEEE TII', 'Radar Echo']
+    - title: '医学影像分割'
+      titleEn: 'Medical Image Segmentation'
+      icon: 'medical'
+      desc: '给 CT 与 MRI 做「像素级精雕」——器官边界、病灶轮廓，一笔都不能差。'
+      descEn: 'Pixel-level delineation of organ boundaries and lesion contours in CT and MRI.'
+      tags: ['U-Net', 'MICCAI', 'Transformer']
 
   # 论文数据同步自 Google Scholar（zP4TaoYAAAAJ），citations 为实时被引数
   journalPapers:
@@ -170,6 +182,11 @@ params:
       year: '2023'
       citations: '78'
       highlight: false
+    - title: 'Mamba-UNet: Dual-Branch Mamba Fusion U-Net With Multiscale Spatio-Temporal Attention for Precipitation Nowcasting'
+      authors: 'S. Zhao, F. Wang, X. Huang, X. Yang, N. Jiang, J. Peng, Y. Ban'
+      journal: 'IEEE Transactions on Industrial Informatics'
+      year: '2025'
+      highlight: false
 
   conferencePapers:
     - title: 'Road Detection via Deep Residual Dense U-Net'
@@ -183,6 +200,21 @@ params:
       conference: 'IOP Conference Series: Materials Science and Engineering'
       year: '2020'
       citations: '33'
+      highlight: false
+    - title: 'ReSeg-UNet: A Reconstruction-Guided Optimization Framework for Enhanced Medical Image Segmentation'
+      authors: 'L. Li, D. Tang, X. Chu, X. Yang, F. Yu'
+      conference: 'MICCAI 2025 (International Conference on Medical Image Computing and Computer-Assisted Intervention)'
+      year: '2025'
+      highlight: false
+    - title: 'TELA-UNet: U-Net Augmented with Transformer and Efficient Local Attention for Medical Image Segmentation'
+      authors: 'L. Li, D. Tang, X. Yang, Y. Li'
+      conference: 'CCNIS 2024 (International Conference on Computer Communication, Networks and Information Science)'
+      year: '2024'
+      highlight: false
+    - title: 'VAC-UNet: Visual Attention Convolution U-Net for 3D Medical Image Segmentation'
+      authors: 'T. Ke, X. Zhang, X. Yang, W. Cao, C. Li, S. Li'
+      conference: 'MedAI 2023 (IEEE International Conference on Medical Artificial Intelligence)'
+      year: '2023'
       highlight: false
 
   projects:
@@ -213,10 +245,10 @@ params:
         nameEn: 'Computer Networks'
         desc: '数据包如何在互联网上「漂流」？从物理层到应用层，一节课讲明白一层。'
         descEn: 'How data packets travel across the internet.'
-      - name: '数字图像处理'
-        nameEn: 'Digital Image Processing'
-        desc: '一张照片等于一个矩阵——像素的加减乘除，能变出美颜与超分。'
-        descEn: 'An image is a matrix — pixels can do magic.'
+      - name: '神经网络与深度学习'
+        nameEn: 'Neural Networks and Deep Learning'
+        desc: '从感知机到大模型——亲手搭一层层网络，看「智能」如何被一点点训练出来。'
+        descEn: 'From perceptrons to large models — building intelligence layer by layer.'
     graduate:
       - name: '现代信号处理'
         nameEn: 'Modern Signal Processing'
@@ -226,10 +258,10 @@ params:
         nameEn: 'Optimization Theory'
         desc: '梯度下降的人生哲学：只要方向对，步子小一点也没关系。'
         descEn: 'The philosophy of gradient descent.'
-      - name: '机器学习'
-        nameEn: 'Machine Learning'
-        desc: '让模型自己找规律——但找到的规律，由你负责解释。'
-        descEn: 'Let models find patterns — but you explain them.'
+      - name: '低空感知技术'
+        nameEn: 'Low-Altitude Sensing Technology'
+        desc: '无人机与低空经济的「眼睛」——雷达、视觉与多传感器如何看懂低空世界。'
+        descEn: 'The eyes of drones and the low-altitude economy — radar, vision, and multi-sensor fusion.'
 
   nav:
     - label: '关于'

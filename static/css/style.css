@@ -464,6 +464,15 @@ img { max-width: 100%; display: block; }
   display: flex; justify-content: space-between;
   font-size: 12px; color: #7C8B93;
 }
+.footer-views {
+  margin-top: 16px; text-align: center;
+  font-size: 12px; color: #7C8B93;
+}
+.footer-views .view-eye { margin-right: 4px; }
+.footer-views .view-num {
+  color: #E8C97A; font-weight: 700;
+  font-size: 13px; margin: 0 2px;
+}
 
 /* ===== Responsive ===== */
 @media (max-width: 900px) {

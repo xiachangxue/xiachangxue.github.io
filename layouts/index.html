@@ -61,6 +61,10 @@
             <span class="stat-label" data-zh="{{ .label }}" data-en="{{ .labelEn }}">{{ .label }}</span>
           </div>
           {{ end }}
+          <div class="stat-item" id="busuanzi_container_site_pv">
+            <span class="stat-value"><span id="busuanzi_value_site_pv"></span></span>
+            <span class="stat-label" data-zh="本站访问" data-en="Site Views">本站访问</span>
+          </div>
         </div>
         <div class="hero-actions">
           <a href="#publications" class="btn-primary" data-zh="查看论文 →" data-en="View Papers →">查看论文 →</a>
@@ -161,7 +165,7 @@
       <div class="research-grid">
         {{ range .Site.Params.researchAreas }}
         <div class="research-card">
-          <div class="research-icon">{{ if eq .icon "spectrum" }}&#127752;{{ else if eq .icon "satellite" }}&#128752;{{ else if eq .icon "brain" }}&#129504;{{ else }}&#128161;{{ end }}</div>
+          <div class="research-icon">{{ if eq .icon "spectrum" }}&#127752;{{ else if eq .icon "satellite" }}&#128752;{{ else if eq .icon "rain" }}&#127783;{{ else if eq .icon "medical" }}&#129658;{{ else if eq .icon "brain" }}&#129504;{{ else }}&#128161;{{ end }}</div>
           <h3 class="research-title" data-zh="{{ .title }}" data-en="{{ .titleEn }}">{{ .title }}</h3>
           <p class="research-desc" data-zh="{{ .desc }}" data-en="{{ .descEn }}">{{ .desc }}</p>
           <div class="research-tags">
@@ -340,6 +344,14 @@
         <p>Copyright 2026 {{ .Site.Params.nameEn }} · <span data-zh="论文数据自动同步自 Google Scholar" data-en="Publications auto-synced from Google Scholar">论文数据自动同步自 Google Scholar</span></p>
         <p><span data-zh="本页面自动适配中英文 · 最后更新 2026.08" data-en="Auto bilingual · Last updated 2026.08">本页面自动适配中英文 · 最后更新 2026.08</span></p>
       </div>
+      <div class="footer-views">
+        <span id="busuanzi_container_site_uv">
+          <span class="view-eye">&#128065;</span>
+          <span data-zh="本站访客" data-en="Visitors">本站访客</span>
+          <span class="view-num" id="busuanzi_value_site_uv"></span>
+          <span data-zh="人次 · 感谢每一次访问" data-en="visits · Thanks for stopping by">人次 · 感谢每一次访问</span>
+        </span>
+      </div>
     </div>
   </footer>
 
@@ -366,5 +378,7 @@
       else header.classList.remove('scrolled');
     });
   </script>
+  <!-- 不蒜子访问量统计 -->
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
