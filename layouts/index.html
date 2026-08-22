@@ -61,9 +61,11 @@
             <span class="stat-label" data-zh="{{ .label }}" data-en="{{ .labelEn }}">{{ .label }}</span>
           </div>
           {{ end }}
-          <div class="stat-item" id="busuanzi_container_site_pv">
-            <span class="stat-value"><span id="busuanzi_value_site_pv"></span></span>
-            <span class="stat-label" data-zh="本站访问" data-en="Site Views">本站访问</span>
+          <div class="stat-item stat-views">
+            <a href="https://hits.sh/github.com/xiachangxue/xiachangxue.github.io" target="_blank" title="浏览量统计" rel="noopener" style="text-decoration:none;">
+              <img src="https://hits.sh/github.com/xiachangxue/xiachangxue.github.io.svg?style=flat-square&label=%E6%B5%8F%E8%A7%88%E9%87%8F&color=E8C97A&labelColor=1E2A30"
+                   alt="浏览量" class="view-badge" />
+            </a>
           </div>
         </div>
         <div class="hero-actions">
@@ -367,12 +369,8 @@
         <p><span data-zh="本页面自动适配中英文 · 最后更新 2026.08" data-en="Auto bilingual · Last updated 2026.08">本页面自动适配中英文 · 最后更新 2026.08</span></p>
       </div>
       <div class="footer-views">
-        <span id="busuanzi_container_site_uv">
-          <span class="view-eye">&#128065;</span>
-          <span data-zh="本站访客" data-en="Visitors">本站访客</span>
-          <span class="view-num" id="busuanzi_value_site_uv"></span>
-          <span data-zh="人次 · 感谢每一次访问" data-en="visits · Thanks for stopping by">人次 · 感谢每一次访问</span>
-        </span>
+        <span class="view-eye">&#128065;</span>
+        <span data-zh="本站浏览量由 hits.sh 实时统计 · 每次访问自动计数" data-en="Page views powered by hits.sh · Auto-counted on every visit">本站浏览量由 hits.sh 实时统计 · 每次访问自动计数</span>
       </div>
     </div>
   </footer>
@@ -417,7 +415,5 @@
     // 页面加载后隐藏非代表作
     document.querySelectorAll('.pub-extra').forEach(el => { el.style.display = 'none'; });
   </script>
-  <!-- 不蒜子访问量统计 -->
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
